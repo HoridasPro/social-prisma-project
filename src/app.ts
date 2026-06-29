@@ -3,6 +3,7 @@ import express, { Application, Request, Response } from "express";
 import cors from "cors";
 import config from "./config";
 import { createRoutes } from "./modules/user/user.route";
+import { authRoutes } from "./auth/auth.route";
 
 const app: Application = express();
 
@@ -21,4 +22,5 @@ app.get("/", (req: Request, res: Response) => {
   res.send("Hello World");
 });
 app.use("/api/users", createRoutes);
+app.use("/api/auth", authRoutes);
 export default app;

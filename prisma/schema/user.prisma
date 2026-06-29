@@ -8,7 +8,7 @@ model User{
   createAt DateTime @default(now())
   updateAt DateTime @updatedAt
   profile Profile?
-  @@map("users")
+  @@map("Users")
   
 }
 

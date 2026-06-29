@@ -5,12 +5,12 @@ import { userServiceInterface } from "./user.interface";
 
 class UserServiceIntoDB {
   async userCreateDB(payload: userServiceInterface) {
-    const { name, email, password, profilePhoto } = payload;
+    const { name, email, password, profilePhoto, bio } = payload;
     const isUserExit = await prisma.user.findUnique({
       where: { email },
     });
     if (isUserExit) {
-      throw new Error("User already exit");
+      throw new Error("User already exists");
     }
 
     const hasedPassword = await bcrypt.hash(
@@ -22,18 +22,17 @@ class UserServiceIntoDB {
         name,
         email,
         password: hasedPassword,
-      },
-    });
-    await prisma.profile.create({
-      data: {
-        userId: createUser.id,
-        profilePhoto,
+        profile: {
+          create: {
+            profilePhoto,
+            bio,
+          },
+        },
       },
     });
 
     const user = await prisma.user.findUnique({
       where: {
-        id: createUser.id,
         email: createUser.email || email,
       },
       omit: {
