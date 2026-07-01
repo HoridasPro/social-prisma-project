@@ -44,5 +44,17 @@ class UserServiceIntoDB {
     });
     return user;
   }
+
+  // get profile
+  async getProfileIntoDB(userId: string) {
+    const userProfile = await prisma.user.findUniqueOrThrow({
+      where: { id: userId },
+      omit: { password: true },
+      include: {
+        profile: true,
+      },
+    });
+    return userProfile;
+  }
 }
 export default new UserServiceIntoDB();

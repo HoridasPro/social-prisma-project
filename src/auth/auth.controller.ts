@@ -8,12 +8,27 @@ class authController extends BaseController {
   userLogin = this.handle(
     async (req: Request, res: Response, next: NextFunction) => {
       const payload = req.body;
-      const loginUser = await authService.userLoginDB(payload);
+      const { accessToken, refreshToken } =
+        await authService.userLoginDB(payload);
+
+      res.cookie("accessToken", accessToken, {
+        httpOnly: true,
+        secure: false,
+        sameSite: "none",
+        maxAge: 1000 * 60 * 60 * 24,
+      });
+      res.cookie("refreshtoken", refreshToken, {
+        httpOnly: true,
+        secure: false,
+        sameSite: "none",
+        maxAge: 1000 * 60 * 60 * 24 * 7,
+      });
+
       sendResponse(res, {
         success: true,
         statusCode: httpstatus.OK,
         message: "User login successfully",
-        data: { user: loginUser },
+        data: { accessToken, refreshToken },
       });
     },
   );
